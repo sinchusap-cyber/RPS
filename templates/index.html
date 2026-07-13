@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Rock Paper Scissors</h1>
+        <h2>Choose Your Move</h2>
+        
+        <form action="/play" method="POST">
+            <button type="submit" name="choice" value="rock">
+                🪨 Rock
+            </button>
+            <button type="submit" name="choice" value="paper">
+                📄 Paper
+            </button>
+            <button type="submit" name="choice" value="scissors">
+                ✂️ Scissors
+            </button>
+        </form>
+
+        <!-- Updated Scoreboard Section From Image -->
+        <div class="score">
+            <h3>Score Board</h3>
+            <p>🏆 Wins : {{ session.wins }}</p>
+            <p>❌ Losses : {{ session.losses }}</p>
+            <p>🤝 Draws : {{ session.draws }}</p>
+        </div>
+
+        <!-- Added Reset Link From Image -->
+        <a href="/reset">Reset Score</a>
+    </div>
+</body>
+</html>
